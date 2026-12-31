@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8ee">
+<title>YourShelf</title>
+<style>
+:root {
+  --pink: #e9b8ca;
+  --light: #fff7fa;
+  --dark: #45343d;
+  --muted: #927d87;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #fff9fb;
+  color: var(--dark);
+}
+header {
+  padding: 22px 20px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f4e6ec;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  font-weight: 700;
+}
+.logo {
+  width: 39px;
+  height: 39px;
+  background: var(--pink);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.logo svg { width: 27px; }
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f5dce6;
+  display: grid;
+  place-items: center;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px 20px 110px;
+}
+.welcome { margin-bottom: 25px; }
+h1 { font-size: 27px; margin: 0 0 7px; }
+p { color: var(--muted); line-height: 1.5; }
+.hero {
+  background: linear-gradient(130deg,#f5dce6,#f9eaf0);
+  border-radius: 22px;
+  padding: 25px;
+  margin-bottom: 28px;
+}
+.hero h2 { margin: 0 0 8px; font-size: 23px; }
+.hero p { margin: 0; color: #765d69; }
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 27px 0 15px;
+}
+.section-title h2 { font-size: 19px; margin: 0; }
+.small { color: #b17d96; font-size: 13px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+.tile {
+  background: white;
+  border: 1px solid #f2e5eb;
+  border-radius: 17px;
+  padding: 18px 14px;
+  min-height: 115px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--dark);
+}
+.tile .symbol { font-size: 27px; display: block; margin-bottom: 10px; }
+.tile strong { font-size: 15px; }
+.tile small { display: block; color: var(--muted); margin-top: 5px; }
+.book {
+  background: white;
+  border: 1px solid #f1e5eb;
+  border-radius: 17px;
+  padding: 13px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 11px;
+}
+.cover {
+  width: 57px;
+  height: 73px;
+  border-radius: 8px;
+  background: #f0d5e0;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+.book-info { flex: 1; min-width: 0; }
+.book-info strong { display: block; font-size: 14px; }
+.book-info small { color: var(--muted); }
+.empty {
+  background: white;
+  padding: 22px;
+  border: 1px dashed #e8cbd8;
+  border-radius: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #f1e5eb;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 3px max(10px, env(safe-area-inset-bottom));
+  z-index: 5;
+}
+nav button {
+  border: 0;
+  background: none;
+  color: #9b8791;
+  font-size: 11px;
+  cursor: pointer;
+}
+nav button span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 3px;
+}
+nav button.active { color: #c47d9b; font-weight: 700; }
+.page { display: none; }
+.page.active { display: block; }
+.action {
+  background: #d99bb5;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+@media(min-width:700px) {
+  main { padding: 38px 35px 60px; }
+  .grid { grid-template-columns: repeat(4,1fr); }
+  nav { position: static; justify-content: center; gap: 45px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 40 32" fill="none" stroke="white"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 8C15 3 7 4 3 6v21c6-3 12-2 17 2"/>
+        <path d="M20 8c5-5 13-4 17-2v21c-6-3-12-2-17 2"/>
+        <path d="M20 8v21"/>
+      </svg>
+    </div>
+    YourShelf
+  </div>
+  <div class="avatar">♡</div>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="welcome">
+    <h1>Your own little world of stories.</h1>
+    <p>Welcome to YourShelf. Your books, your way.</p>
+  </div>
+  <div class="hero">
+    <h2>Every story has a home.</h2>
+    <p>Keep your favorite ebooks and audiobooks together in one beautiful library.</p>
+  </div>
+  <div class="section-title"><h2>Explore YourShelf</h2></div>
+  <div class="grid">
+    <button class="tile" onclick="showPage('ebooks')">
+      <span class="symbol">📖</span>
+      <strong>My Ebooks</strong>
+      <small>Your digital reading collection</small>
+    </button>
+    <button class="tile" onclick="showPage('audio')">
+      <span class="symbol">🎧</span>
+      <strong>Audiobooks</strong>
+      <small>Listen to your favorite stories</small>
+    </button>
+    <button class="tile" onclick="showPage('together')">
+      <span class="symbol">💕</span>
+      <strong>Read Together</strong>
+      <small>Share a reading experience</small>
+    </button>
+    <button class="tile" onclick="showPage('together')">
+      <span class="symbol">🎵</span>
+      <strong>Listen Together</strong>
+      <small>Enjoy stories in sync</small>
+    </button>
+  </div>
+  <div class="section-title"><h2>Recently added</h2></div>
+  <div class="empty">Your bookshelf is waiting for its first story. ♡</div>
+</section>
+
+<section class="page" id="ebooks">
+  <h1>My Ebooks</h1>
+  <p>Your personal reading collection.</p>
+  <div class="empty">Your ebooks will appear here once we add your library.</div>
+</section>
+
+<section class="page" id="audio">
+  <h1>Audiobooks</h1>
+  <p>Your stories, ready to listen to.</p>
+  <div class="empty">Your audiobooks will appear here once we connect your files.</div>
+</section>
+
+<section class="page" id="together">
+  <h1>Read & Listen Together</h1>
+  <p>Stories are even better when shared.</p>
+  <div class="hero">
+    <h2>Read Together ♡</h2>
+    <p>Invite someone to read the same book with you.</p>
+    <button class="action" onclick="alert('Reading rooms are planned for a future update!')">Coming soon</button>
+  </div>
+  <div class="hero">
+    <h2>Listen Together ♡</h2>
+    <p>Enjoy the same audiobook with synchronized playback.</p>
+    <button class="action" onclick="alert('Listening rooms are planned for a future update!')">Coming soon</button>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <h1>My Profile</h1>
+  <p>Your personal YourShelf space.</p>
+  <div class="empty">Profiles, preferences, and reading progress will be added in a future update.</div>
+</section>
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)"><span>⌂</span>Home</button>
+  <button onclick="showPage('ebooks',this)"><span>📖</span>Ebooks</button>
+  <button onclick="showPage('audio',this)"><span>🎧</span>Audio</button>
+  <button onclick="showPage('together',this)"><span>♡</span>Together</button>
+  <button onclick="showPage('profile',this)"><span>☺</span>Profile</button>
+</nav>
+
+<script>
+function showPage(id, button) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+  else {
+    const buttons = document.querySelectorAll('nav button');
+    const ids = ['home','ebooks','audio','together','profile'];
+    buttons[ids.indexOf(id)].classList.add('active');
+  }
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
