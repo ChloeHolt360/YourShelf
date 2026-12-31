@@ -279,5 +279,280 @@ function showPage(id, button) {
   window.scrollTo(0,0);
 }
 </script>
+
+<style>
+.audio-player {
+  background: #fff;
+  border: 1px solid #f1e5eb;
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.audio-player h2 { margin-top: 0; }
+.audio-player button,
+.audio-player select {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #f5dce6;
+  color: #45343d;
+  font-size: 14px;
+  cursor: pointer;
+}
+.audio-player .main-play {
+  background: #d99bb5;
+  color: white;
+  font-weight: 700;
+}
+.audio-player .controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+.audio-player input[type="range"] {
+  width: 100%;
+  accent-color: #d99bb5;
+}
+.audio-player .file-label {
+  display: block;
+  background: #fff7fa;
+  border: 1px dashed #d99bb5;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  color: #92677b;
+  cursor: pointer;
+  margin: 15px 0;
+}
+.audio-player .track {
+  padding: 12px;
+  border-bottom: 1px solid #f2e5eb;
+  font-size: 14px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.audio-player .track.selected {
+  background: #fff2f7;
+  color: #b66e8d;
+  font-weight: 700;
+}
+.audio-player .time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #927d87;
+}
+</style>
+
+<div class="audio-player">
+  <h2>🎧 Your Audiobooks</h2>
+  <p>Choose an audiobook from your device to start listening.</p>
+
+  <label class="file-label" for="ysAudioFiles">
+    ＋ Add audiobook files
+    <br>
+    <small>MP3 and M4A supported</small>
+  </label>
+  <input
+    id="ysAudioFiles"
+    type="file"
+    accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a"
+    multiple
+    hidden
+  >
+
+  <div id="ysNowPlaying" style="text-align:center;padding:15px 0;">
+    <strong id="ysTrackName">No audiobook selected</strong>
+    <p id="ysTrackStatus">Your selected book will appear here.</p>
+  </div>
+
+  <audio id="ysAudio" preload="metadata"></audio>
+
+  <input id="ysProgress" type="range"
+    min="0" max="100" value="0">
+
+  <div class="time">
+    <span id="ysCurrent">0:00</span>
+    <span id="ysDuration">0:00</span>
+  </div>
+
+  <div class="controls">
+    <button id="ysBack">↶ 15</button>
+    <button id="ysPlay" class="main-play">▶ Play</button>
+    <button id="ysForward">15 ↷</button>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <strong>Playback speed</strong>
+    <select id="ysSpeed">
+      <option value="0.75">0.75×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+      <option value="1.75">1.75×</option>
+      <option value="2">2×</option>
+    </select>
+  </div>
+
+  <h3>Your listening queue</h3>
+  <div id="ysPlaylist">
+    <p>No files added yet.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const audio = document.getElementById("ysAudio");
+  const picker = document.getElementById("ysAudioFiles");
+  const playButton = document.getElementById("ysPlay");
+  const progress = document.getElementById("ysProgress");
+  const speed = document.getElementById("ysSpeed");
+  const playlist = document.getElementById("ysPlaylist");
+
+  let tracks = [];
+  let currentIndex = -1;
+
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return mins + ":" + String(secs).padStart(2, "0");
+  }
+
+  function loadTrack(index) {
+    if (index < 0 || index >= tracks.length) return;
+
+    currentIndex = index;
+    audio.src = tracks[index].url;
+    audio.load();
+
+    document.getElementById("ysTrackName").textContent =
+      tracks[index].name;
+
+    document.getElementById("ysTrackStatus").textContent =
+      "Ready to listen ♡";
+
+    renderPlaylist();
+  }
+
+  function renderPlaylist() {
+    playlist.innerHTML = "";
+
+    tracks.forEach((track, index) => {
+      const item = document.createElement("div");
+      item.className =
+        "track" + (index === currentIndex ? " selected" : "");
+      item.textContent =
+        (index === currentIndex ? "▶ " : "♫ ") + track.name;
+
+      item.addEventListener("click", () => {
+        loadTrack(index);
+        audio.play().catch(() => {
+          document.getElementById("ysTrackStatus").textContent =
+            "Tap Play to begin listening.";
+        });
+      });
+
+      playlist.appendChild(item);
+    });
+  }
+
+  picker.addEventListener("change", event => {
+    const files = Array.from(event.target.files);
+
+    files.forEach(file => {
+      const valid =
+        /\.(mp3|m4a)$/i.test(file.name);
+
+      if (valid) {
+        tracks.push({
+          name: file.name,
+          url: URL.createObjectURL(file)
+        });
+      }
+    });
+
+    if (tracks.length > 0) {
+      if (currentIndex === -1) loadTrack(0);
+      renderPlaylist();
+      document.getElementById("ysTrackStatus").textContent =
+        "Your audiobook is ready.";
+    }
+
+    picker.value = "";
+  });
+
+  playButton.addEventListener("click", () => {
+    if (currentIndex === -1) {
+      document.getElementById("ysTrackStatus").textContent =
+        "Please add an audiobook first.";
+      return;
+    }
+
+    if (audio.paused) {
+      audio.play().catch(() => {
+        document.getElementById("ysTrackStatus").textContent =
+          "Tap Play again to start.";
+      });
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener("play", () => {
+    playButton.textContent = "Ⅱ Pause";
+  });
+
+  audio.addEventListener("pause", () => {
+    playButton.textContent = "▶ Play";
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    if (audio.duration) {
+      progress.value =
+        (audio.currentTime / audio.duration) * 100;
+    }
+
+    document.getElementById("ysCurrent").textContent =
+      formatTime(audio.currentTime);
+  });
+
+  audio.addEventListener("loadedmetadata", () => {
+    document.getElementById("ysDuration").textContent =
+      formatTime(audio.duration);
+  });
+
+  progress.addEventListener("input", () => {
+    if (audio.duration) {
+      audio.currentTime =
+        (progress.value / 100) * audio.duration;
+    }
+  });
+
+  speed.addEventListener("change", () => {
+    audio.playbackRate = Number(speed.value);
+  });
+
+  document.getElementById("ysBack").addEventListener("click", () => {
+    audio.currentTime = Math.max(0, audio.currentTime - 15);
+  });
+
+  document.getElementById("ysForward").addEventListener("click", () => {
+    if (Number.isFinite(audio.duration)) {
+      audio.currentTime =
+        Math.min(audio.duration, audio.currentTime + 15);
+    }
+  });
+
+  audio.addEventListener("ended", () => {
+    if (currentIndex + 1 < tracks.length) {
+      loadTrack(currentIndex + 1);
+      audio.play().catch(() => {});
+    }
+  });
+})();
+</script>
 </body>
 </html>
